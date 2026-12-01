@@ -1,0 +1,62 @@
+// Javascript program to delete last occurrence 
+// of key in singly linked list
+
+class Node {
+    constructor(new_data) {
+        this.data = new_data;
+        this.next = null;
+    }
+}
+
+// Function to delete the last occurrence
+// of a key in the linked list
+function deleteLastOccurrence(head, key) {
+    let last = null, lastPrev = null;
+    let curr = head, prev = null;
+
+    // Traverse the list to find the last
+    // occurrence of the key
+    while (curr !== null) {
+        if (curr.data === key) {
+            lastPrev = prev;
+            last = curr;
+        }
+        prev = curr;
+        curr = curr.next;
+    }
+
+    // If the key was found
+    if (last !== null) {
+
+        // If last occurrence is not the head
+        if (lastPrev !== null) {
+            lastPrev.next = last.next;
+        } else {
+
+            // If last occurrence is the head,
+            // move head to next node
+            head = head.next;
+        }
+    }
+
+    return head;
+}
+
+function printList(curr) {
+    while (curr !== null) {
+       console.log(curr.data + " ");
+        curr = curr.next;
+    }
+}
+
+// Create a hard-coded linked list:
+// 1 -> 2 -> 2 -> 4 -> 2
+let head = new Node(1);
+head.next = new Node(2);
+head.next.next = new Node(2);
+head.next.next.next = new Node(4);
+head.next.next.next.next = new Node(2);
+
+let key = 2;
+head = deleteLastOccurrence(head, key);
+printList(head);
