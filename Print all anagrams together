@@ -1,0 +1,43 @@
+// Function to check if two strings are anagrams
+function isAnagram(a, b) {
+    if (a.length !== b.length)
+        return false;
+
+    const s1 = a.split('').sort().join('');
+    const s2 = b.split('').sort().join('');
+
+    return s1 === s2;
+}
+
+function anagrams(arr) {
+    const n = arr.length;
+    const visited = new Array(n).fill(false);
+    const res = [];
+
+    for (let i = 0; i < n; i++) {
+        if (visited[i])
+            continue;
+
+        const group = [arr[i]];
+        visited[i] = true;
+
+        for (let j = i + 1; j < n; j++) {
+            if (!visited[j] && isAnagram(arr[i], arr[j])) {
+                group.push(arr[j]);
+                visited[j] = true;
+            }
+        }
+
+        res.push(group);
+    }
+
+    return res;
+}
+
+// Driver code
+const arr = ["act", "god", "cat", "dog", "tac"];
+
+const res = anagrams(arr);
+
+for (const group of res)
+    console.log(group.join(" "));
