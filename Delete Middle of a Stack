@@ -1,0 +1,46 @@
+function deleteMid(st)
+{
+    let elements = [];
+
+    // Transfer stack elements to an array
+    while (st.length > 0) {
+        elements.push(st.pop());
+    }
+
+    // Compute the middle index
+    let midIndex = Math.floor(elements.length / 2);
+
+    // Erase the middle element
+    elements.splice(midIndex, 1);
+
+    // Push elements back to the stack in reverse order
+    for (let i = elements.length - 1; i >= 0; --i) {
+        st.push(elements[i]);
+    }
+}
+
+// Driver Code
+let s = [];
+
+// Insert elements into the stack
+s.push(10);
+s.push(20);
+s.push(30);
+s.push(40);
+s.push(50);
+
+deleteMid(s);
+
+let res = [];
+while (s.length > 0) {
+    res.push(s.pop());
+}
+
+console.log("[");
+for (let i = 0; i < res.length; i++) {
+    if (i > 0) {
+        process.stdout.write(", ");
+    }
+    process.stdout.write(res[i].toString());
+}
+console.log("]");
