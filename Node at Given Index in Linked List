@@ -1,0 +1,48 @@
+'use strict';
+
+class Node {
+    constructor(x) {
+        this.data = x;
+        this.next = null;
+    }
+}
+
+/**
+ * @param {Node} head
+ * @param {number} k
+ * @return {number}
+ */
+function getNode(head, k) {
+    const values = [];
+
+    // Store the data of every node.
+    while (head !== null) {
+        values.push(head.data);
+        head = head.next;
+    }
+
+    if (k > 0 && k <= values.length) {
+        return values[k - 1];
+    }
+
+    return -1;
+}
+
+// Driver Code
+const head1 = new Node(1);
+head1.next = new Node(2);
+head1.next.next = new Node(3);
+head1.next.next.next = new Node(4);
+head1.next.next.next.next = new Node(5);
+head1.next.next.next.next.next = new Node(6);
+head1.next.next.next.next.next.next = new Node(7);
+
+console.log(getNode(head1, 3));
+
+const head2 = new Node(19);
+head2.next = new Node(28);
+head2.next.next = new Node(37);
+head2.next.next.next = new Node(46);
+head2.next.next.next.next = new Node(55);
+
+console.log(getNode(head2, 6));
