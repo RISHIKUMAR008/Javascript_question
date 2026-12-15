@@ -1,0 +1,43 @@
+class Node {
+    constructor(x)
+    {
+        this.data = x;
+        this.next = null;
+    }
+}
+
+function isCircular(head)
+{
+    // If the head is null, the linked list is empty,
+    // so it is circular
+    if (!head)
+        return true;
+
+    // Traverse the linked list
+    let curr = head;
+
+    while (curr && curr.next !== head)
+        curr = curr.next;
+
+    // If the end is reached before finding the head,
+    // the linked list is not circular
+    if (!curr)
+        return false;
+
+    // If the head is found again, the list is circular
+    return true;
+}
+
+// Driver Code
+// Create the linked list
+let head = new Node(2);
+head.next = new Node(4);
+head.next.next = new Node(6);
+head.next.next.next = new Node(7);
+head.next.next.next.next = new Node(5);
+
+head.next.next.next.next.next = head;
+
+let res = isCircular(head);
+
+console.log(res ? "true" : "false");
